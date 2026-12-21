@@ -1,0 +1,8 @@
+@EndUserText.label: 'Sales Order Item Cube - by sales region'
+@MappingRole: true
+/* A user sees the items of customers in the sales regions assigned to them
+   in ZOTC_REGAUTH_L7. "aspect user" is the technical name of the logged-on user. */
+define role ZI_SalesOrderItemCube_L7 {
+  grant select on ZI_SalesOrderItemCube_L7
+    where _RegionAuth.UserName = aspect user;
+}

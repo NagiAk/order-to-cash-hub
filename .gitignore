@@ -1,0 +1,16 @@
+# Editors / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ADT / Eclipse workspace artifacts
+.project
+.settings/
+.metadata/
+
+# Local tooling
+node_modules/
+
+# Build output (abapGit offline ZIP)
+dist/

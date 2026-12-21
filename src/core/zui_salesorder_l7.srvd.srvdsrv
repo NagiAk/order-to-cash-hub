@@ -1,0 +1,8 @@
+@EndUserText.label: 'Sales Order Management'
+define service ZUI_SALESORDER_L7 {
+  expose ZC_SalesOrder_L7         as SalesOrder;
+  expose ZC_SalesOrderItem_L7     as SalesOrderItem;
+  expose ZI_Customer_L7           as Customer;
+  expose ZI_Product_L7            as Product;
+  expose ZI_SalesOrderStatusVH_L7 as SalesOrderStatus;
+}

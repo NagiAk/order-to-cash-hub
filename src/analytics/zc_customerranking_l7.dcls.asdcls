@@ -1,0 +1,8 @@
+@EndUserText.label: 'Customer ABC Ranking - by sales region'
+@MappingRole: true
+/* Same rule as for the sales cube. Note: ranks and shares are calculated over all
+   customers - the role only hides rows, it does not re-rank. */
+define role ZC_CustomerRanking_L7 {
+  grant select on ZC_CustomerRanking_L7
+    where _RegionAuth.UserName = aspect user;
+}

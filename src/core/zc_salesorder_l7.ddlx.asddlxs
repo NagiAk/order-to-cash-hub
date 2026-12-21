@@ -1,0 +1,96 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Sales Order',
+    typeNamePlural: 'Sales Orders',
+    title:          { type: #STANDARD, value: 'SalesOrder' },
+    description:    { type: #STANDARD, value: 'CustomerName' }
+  },
+  presentationVariant: [{
+    sortOrder:      [{ by: 'SalesOrder', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_SalesOrder_L7 with
+{
+  @UI.facet: [
+    { id: 'HeaderStatus', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'Status',    position: 10 },
+    { id: 'HeaderAmount', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'NetAmount', position: 20 },
+
+    { id: 'GeneralInfo', type: #COLLECTION, label: 'General Information', position: 10 },
+    { id: 'Order', parentId: 'GeneralInfo', type: #FIELDGROUP_REFERENCE, targetQualifier: 'Order', label: 'Order',               position: 10 },
+    { id: 'Admin', parentId: 'GeneralInfo', type: #FIELDGROUP_REFERENCE, targetQualifier: 'Admin', label: 'Administrative Data', position: 20 },
+
+    { id: 'Items', type: #LINEITEM_REFERENCE, targetElement: '_Items', label: 'Items', position: 20 }
+  ]
+
+  @UI: {
+    lineItem: [
+      { position: 10, importance: #HIGH },
+      { type: #FOR_ACTION, dataAction: 'release', label: 'Release' },
+      { type: #FOR_ACTION, dataAction: 'cancel',  label: 'Cancel Order' }
+    ],
+    identification: [
+      { type: #FOR_ACTION, dataAction: 'release', label: 'Release',      position: 10 },
+      { type: #FOR_ACTION, dataAction: 'cancel',  label: 'Cancel Order', position: 20 }
+    ],
+    selectionField: [{ position: 10 }]
+  }
+  @EndUserText.label: 'Sales Order'
+  SalesOrder;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], fieldGroup: [{ qualifier: 'Order', position: 10 }], selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Customer'
+  Customer;
+
+  @UI: { lineItem: [{ position: 30, importance: #MEDIUM }], fieldGroup: [{ qualifier: 'Order', position: 20 }] }
+  @EndUserText.label: 'Customer Reference'
+  CustomerReference;
+
+  @UI: { lineItem: [{ position: 40, importance: #MEDIUM }], fieldGroup: [{ qualifier: 'Order', position: 30 }], selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Order Date'
+  OrderDate;
+
+  @UI: { lineItem: [{ position: 50, importance: #LOW }], fieldGroup: [{ qualifier: 'Order', position: 40 }] }
+  @EndUserText.label: 'Requested Delivery'
+  RequestedDeliveryDate;
+
+  @UI: {
+    lineItem:       [{ position: 60, importance: #HIGH, criticality: 'StatusCriticality' }],
+    fieldGroup:     [{ qualifier: 'Order', position: 50, criticality: 'StatusCriticality' }],
+    dataPoint:      { qualifier: 'Status', title: 'Status', criticality: 'StatusCriticality' },
+    selectionField: [{ position: 30 }]
+  }
+  @EndUserText.label: 'Status'
+  OverallStatus;
+
+  @UI.hidden: true
+  StatusText;
+
+  @UI.hidden: true
+  StatusCriticality;
+
+  @UI: {
+    lineItem:   [{ position: 70, importance: #HIGH }],
+    fieldGroup: [{ qualifier: 'Order', position: 60 }],
+    dataPoint:  { qualifier: 'NetAmount', title: 'Net Value' }
+  }
+  @EndUserText.label: 'Net Value'
+  NetAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 10 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 20 }]
+  @EndUserText.label: 'Created On'
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 30 }]
+  @EndUserText.label: 'Changed By'
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'Admin', position: 40 }]
+  @EndUserText.label: 'Changed On'
+  LastChangedAt;
+}

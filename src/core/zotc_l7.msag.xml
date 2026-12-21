@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZOTC_L7</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>Order-to-Cash Hub</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Customer &amp;1 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Customer &amp;1 is blocked; order &amp;2 was put on credit hold</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Requested delivery date &amp;1 is before the order date &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Sales order &amp;1 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Sales order &amp;1 cannot be changed in status &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Product &amp;1 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Quantity must be greater than zero</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Customer &amp;1 uses currency &amp;2, but the order is in &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Product &amp;1 is priced in &amp;2, but the order currency is &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Add at least one item before releasing sales order &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Item &amp;1 of sales order &amp;2 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Status change from &amp;1 to &amp;2 is not allowed</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Sales order &amp;1 released</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Credit limit of customer &amp;1 exceeded by &amp;2 &amp;3; order put on hold</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Sales order &amp;1 cancelled</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Sales order &amp;1 is locked by user &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Enter a customer</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Sales order &amp;1 cannot be deleted in status &amp;2; cancel it instead</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZOTC_L7</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Enter a product</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

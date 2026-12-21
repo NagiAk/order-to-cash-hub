@@ -1,0 +1,5 @@
+@EndUserText.label: 'Sales Revenue Query - InA'
+/* Bind as "InA - UI" to consume the query from SAP Analytics Cloud (optional) */
+define service ZUI_SALESREVENUE_INA_L7 {
+  expose ZC_SalesRevenueQuery_L7;
+}

@@ -1,0 +1,42 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Item',
+    typeNamePlural: 'Items',
+    title:          { type: #STANDARD, value: 'SalesOrderItem' },
+    description:    { type: #STANDARD, value: 'ProductName' }
+  },
+  presentationVariant: [{
+    sortOrder:      [{ by: 'SalesOrderItem', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_SalesOrderItem_L7 with
+{
+  @UI.facet: [
+    { id: 'Item', type: #IDENTIFICATION_REFERENCE, label: 'Item', position: 10 }
+  ]
+
+  @UI.hidden: true
+  SalesOrder;
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Item'
+  SalesOrderItem;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], identification: [{ position: 20 }] }
+  @EndUserText.label: 'Product'
+  Product;
+
+  @UI: { lineItem: [{ position: 30, importance: #HIGH }], identification: [{ position: 30 }] }
+  @EndUserText.label: 'Quantity'
+  Quantity;
+
+  @UI: { lineItem: [{ position: 40, importance: #MEDIUM }], identification: [{ position: 40 }] }
+  @EndUserText.label: 'Unit Price'
+  UnitPrice;
+
+  @UI: { lineItem: [{ position: 50, importance: #HIGH }], identification: [{ position: 50 }] }
+  @EndUserText.label: 'Net Value'
+  NetAmount;
+}

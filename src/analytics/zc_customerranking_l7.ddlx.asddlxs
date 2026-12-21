@@ -1,0 +1,65 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Customer',
+    typeNamePlural: 'Customer Ranking',
+    title:          { type: #STANDARD, value: 'CustomerName' },
+    description:    { type: #STANDARD, value: 'Customer' }
+  },
+  presentationVariant: [{
+    sortOrder:      [{ by: 'RevenueRank', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZC_CustomerRanking_L7 with
+{
+  @UI.facet: [
+    { id: 'HeaderClass',   purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'AbcClass', position: 10 },
+    { id: 'HeaderRevenue', purpose: #HEADER, type: #DATAPOINT_REFERENCE, targetQualifier: 'Revenue',  position: 20 },
+    { id: 'Ranking', type: #IDENTIFICATION_REFERENCE, label: 'Ranking', position: 10 }
+  ]
+
+  @UI: { lineItem: [{ position: 10, importance: #HIGH }], identification: [{ position: 10 }] }
+  @EndUserText.label: 'Rank'
+  RevenueRank;
+
+  @UI: { lineItem: [{ position: 20, importance: #HIGH }], identification: [{ position: 20 }], selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Customer'
+  Customer;
+
+  @UI: { lineItem: [{ position: 30, importance: #MEDIUM }], identification: [{ position: 30 }], selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Sales Region'
+  SalesRegion;
+
+  @UI: {
+    lineItem:       [{ position: 40, importance: #HIGH, criticality: 'AbcCriticality' }],
+    identification: [{ position: 40, criticality: 'AbcCriticality' }],
+    dataPoint:      { qualifier: 'AbcClass', title: 'ABC Class', criticality: 'AbcCriticality' },
+    selectionField: [{ position: 30 }]
+  }
+  @EndUserText.label: 'ABC Class'
+  AbcClass;
+
+  @UI: {
+    lineItem:       [{ position: 50, importance: #HIGH }],
+    identification: [{ position: 50 }],
+    dataPoint:      { qualifier: 'Revenue', title: 'Released Revenue' }
+  }
+  @EndUserText.label: 'Released Revenue'
+  Revenue;
+
+  @UI: { lineItem: [{ position: 60, importance: #MEDIUM }], identification: [{ position: 60 }] }
+  @EndUserText.label: 'Share %'
+  RevenueShare;
+
+  @UI: { lineItem: [{ position: 70, importance: #LOW }], identification: [{ position: 70 }] }
+  @EndUserText.label: 'Cumulative %'
+  CumulativeShare;
+
+  @UI: { lineItem: [{ position: 80, importance: #LOW }], identification: [{ position: 80 }] }
+  @EndUserText.label: 'Released Orders'
+  NumberOfOrders;
+
+  @UI.hidden: true
+  AbcCriticality;
+}

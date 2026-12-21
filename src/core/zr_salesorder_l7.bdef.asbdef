@@ -1,0 +1,68 @@
+unmanaged implementation in class zbp_r_salesorder_l7 unique;
+strict ( 2 );
+
+// Unmanaged: every operation is delegated to the legacy API ZCL_OTC_ORDER_API_L7,
+// which keeps its own transactional buffer. The saver triggers the API's SAVE.
+
+define behavior for ZR_SalesOrder_L7 alias SalesOrder
+lock master
+etag master LastChangedAt
+authorization master ( global )
+{
+  create;
+  update ( features : instance );
+  delete ( features : instance );
+  association _Items { create ( features : instance ); }
+
+  // The API assigns the number, the currency (from the customer) and the totals
+  field ( readonly ) SalesOrder, OverallStatus, StatusCriticality, NetAmount, Currency,
+                     CreatedBy, CreatedAt, LastChangedBy, LastChangedAt;
+  field ( mandatory ) Customer;
+
+  // Order lifecycle: Open -> Released | Credit Block -> Released; any -> Cancelled
+  // release runs the credit check and ends in Released or Credit Block
+  action ( features : instance ) release result [1] $self;
+  action ( features : instance ) cancel result [1] $self;
+
+  mapping for zotc_order_l7 corresponding
+  {
+    SalesOrder            = order_id;
+    Customer              = customer_id;
+    CustomerReference     = customer_reference;
+    OrderDate             = order_date;
+    RequestedDeliveryDate = requested_date;
+    OverallStatus         = status;
+    NetAmount             = net_amount;
+    Currency              = currency;
+    CreatedBy             = created_by;
+    CreatedAt             = created_at;
+    LastChangedBy         = last_changed_by;
+    LastChangedAt         = last_changed_at;
+  }
+}
+
+define behavior for ZR_SalesOrderItem_L7 alias SalesOrderItem
+lock dependent by _SalesOrder
+etag dependent by _SalesOrder
+authorization dependent by _SalesOrder
+{
+  update ( features : instance );
+  delete ( features : instance );
+  association _SalesOrder;
+
+  // Unit, price and amount are taken from the product master by the API
+  field ( readonly ) SalesOrder, SalesOrderItem, Unit, UnitPrice, NetAmount, Currency;
+  field ( mandatory ) Product, Quantity;
+
+  mapping for zotc_item_l7 corresponding
+  {
+    SalesOrder     = order_id;
+    SalesOrderItem = item_no;
+    Product        = product_id;
+    Quantity       = quantity;
+    Unit           = unit;
+    UnitPrice      = unit_price;
+    NetAmount      = net_amount;
+    Currency       = currency;
+  }
+}

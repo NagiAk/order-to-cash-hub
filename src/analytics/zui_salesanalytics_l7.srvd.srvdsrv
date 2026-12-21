@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sales Analytics - Customer Ranking'
+define service ZUI_SALESANALYTICS_L7 {
+  expose ZC_CustomerRanking_L7 as CustomerRanking;
+}
