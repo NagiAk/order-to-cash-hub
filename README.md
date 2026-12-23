@@ -410,6 +410,9 @@ objects. A production version would use a number range object (`cl_numberrange_r
 
 ## Limitations and roadmap
 
+- Not activated on SAP BTP yet, because the trial system wasn't available. The 23 tests for the order API and the
+  credit check run on my PC through the abaplint transpiler. The other 15 (RAP behavior pool and analytics) need BTP
+  and haven't been run.
 - No real authorization object yet. The global authorization handler shows where it would be checked.
 - `MAX + 1` numbering is not safe under heavy parallel load (see above).
 - The ranking is calculated over **all** customers; the access control only hides rows, so ranks can have gaps for a
